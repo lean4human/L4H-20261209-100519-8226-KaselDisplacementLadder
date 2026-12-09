@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100519-8226-KaselDisplacementLadder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge2$, let $S_m=S_A\\cap[1,4^m]$ and $D=S_A\\cap[1,16]=\\{3,4,9,10,11,12,13,14,15,16\\}$. For a normalized valid scheme on $S_m$, put $\\delta(v)=s(v)-b(v)/2$. Let $L(m)$ be the minimum of $\\max_{v\\in D}\\delta(v)$ over all such schemes. Is $L(m)=m-2$ for every $m\\ge2$?",
+          "title": "Kasel’s displacement ladder conjecture for the Erdős–Graham dyadic set",
+          "value": "The formula measures how much the ten smallest values of $S_A$ must be deferred as the horizon grows. Its divergence yields the obstruction to a monotone-3-AP-free permutation of $S_A$ via Kasel’s Theorem 44."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge2$，令 $S_m=S_A\\cap[1,4^m]$，并令 $D=S_A\\cap[1,16]=\\{3,4,9,10,11,12,13,14,15,16\\}$。对 $S_m$ 上的归一化合法方案，令位移 $\\delta(v)=s(v)-b(v)/2$。令 $L(m)$ 为所有这类方案中 $\\max_{v\\in D}\\delta(v)$ 的最小值。是否对每个 $m\\ge2$ 都有 $L(m)=m-2$？",
+          "title": "Kasel 的位移阶梯猜想（Erdős–Graham 二进分块集合）",
+          "value": "该公式量化了截断范围扩大时，$S_A$ 中最小的十个值至少需要推迟多少。由 Kasel 定理 44，阶梯发散推出 $S_A$ 无法作成规避单调三项等差数列的排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Kasel"
+        ],
+        "locator": "arXiv:2609.02939v1, Appendix B.4, p. 20, opening definition of $L(m)$ and final paragraph. See Definition 2 (p. 4) for dyadic indexing and Theorem 32 (p. 16) for scheme validity.",
+        "path": "README.md",
+        "prior_credit": "William Kasel defines the displacement ladder, reports finite-scale computations in Proposition 43 and poses its exact growth as a conjecture in Appendix B.4. Theorem 44 gives the implication from divergence to non-permutability of the dyadic set. TrureTuring’s cited result proves the full finite-horizon formula.",
+        "revision": "dc2c91cc12b337e7fb57da23fba802db4f324cc3",
+        "sha256": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de"
+      },
+      "state": "preparing",
+      "target_digest": "28678f34efd37093fda14b4539d8192e5556c65d108a6ca53b8ee12c370f3973"
+    }
+  }
 }
