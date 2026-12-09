@@ -24,6 +24,30 @@
           "value": "该公式量化了截断范围扩大时，$S_A$ 中最小的十个值至少需要推迟多少。由 Kasel 定理 44，阶梯发散推出 $S_A$ 无法作成规避单调三项等差数列的排列。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 2 the horizon is 16 and D = S_m, making the upper cap zero. At each later horizon D remains inside S_m, and the even block indexed by 2m includes the upper endpoint 4^m.",
+        "correspondence": {
+          "conclusion": "Every allowed horizon admits a scheme whose distinguished displacements are all at most m−2, and each eligible scheme has a distinguished displacement at least m−2.",
+          "correspondence": "Ceiling logarithm recovers the dyadic block. Finite fiber orders are equivalent to injective natural ranks within each stage. Theorem 32 identifies the two forbidden position orders with (A) and (B). Subtracting the exact half-block index gives the two displacement inequalities, and the nonempty finite maximum turns the lower inequality into a witness.",
+          "definitions": "Definition 2 gives the even blocks and their first ten values. Definition 31 and Theorem 32 give the stage and fiber description. Appendix B.4 defines displacement and its normalization.",
+          "hypotheses": "The natural exponent m satisfies 2 ≤ m. The scheme is valid and normalized on S_A ∩ [1, 4^m], with the displacement objective taken on S_A ∩ [1, 16].",
+          "reviewer": "site-review-TpW24-R8cSRXnGEt18p9YFNtlQjPwfErDxr2Su4t3NM",
+          "scope": "The upper and lower assertions cover Kasel's fixed ten-value objective at every horizon containing it. Theorem 44 and the all-scale order gadget concern further statements in the same paper.",
+          "source_statement": "William Kasel, arXiv:2609.02939v1, Appendix B.4, printed page 20. The opening display defines L(m), and the final paragraph conjectures L(m) = m − 2 at horizons 4^m containing the fixed ten-value set."
+        },
+        "dependencies": "Original conjecture in Appendix B.4, page 20. Definition 2 on page 4 and Definition 31, Theorem 32 and Lemma 33 on page 16 fix the conventions. The correspondence uses finite ranking and elementary arithmetic.",
+        "domains": "Natural m with m ≥ 2 corresponds to integer m ≥ 2. All stage and rank comparisons and their constraints are restricted to the finite horizon. All normalized stage labels there are positive.",
+        "evidence": {
+          "audit_sha256": "4696449009f1169d2b4b00ab3b4235ccd9af4248d353c05309065088711aa7d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85edfbb736cc8e23f9610c8b5063350786d7514431fd7de8459d133e333a5281"
+        },
+        "nonvacuity": "A finite admissible arrangement exists by recursively separating parity as described on page 1. Assigning it to stage m makes the scheme normalized. Its objective is a natural number and D is nonempty, so the minimum exists by well-ordering.",
+        "preparer": "site-publication-dc2c91cc12b337e7fb57da23fba802db4f324cc3",
+        "reviewer": "site-review-TpW24-R8cSRXnGEt18p9YFNtlQjPwfErDxr2Su4t3NM",
+        "source_sha256": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de",
+        "target_digest": "28678f34efd37093fda14b4539d8192e5556c65d108a6ca53b8ee12c370f3973"
+      },
       "source": {
         "authors": [
           "William Kasel"
@@ -34,7 +58,7 @@
         "revision": "dc2c91cc12b337e7fb57da23fba802db4f324cc3",
         "sha256": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28678f34efd37093fda14b4539d8192e5556c65d108a6ca53b8ee12c370f3973"
     }
   }
