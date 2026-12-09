@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m\\ge2$, let $S_m=S_A\\cap[1,4^m]$",
+      "id": "horizon",
+      "lean_fragment": "∀ m : ℕ, 2 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $v\\ge2$, the dyadic block index $b(v)$ is the unique integer $k\\ge1$ with $2^{k-1}<v\\le2^k$. The set $S_A$ consists of all values in blocks with even $k\\ge2$.",
+      "id": "dyadic-membership",
+      "lean_fragment": "def KaselDisplacementTarget.block (v : ℕ) : ℕ := Nat.clog 2 v\n\nopen KaselDisplacementTarget\n\n/-- The even dyadic blocks of `S_A` up to and including the horizon `4 ^ m`. -/\ndef KaselDisplacementTarget.SA (m : ℕ) : Finset ℕ :=\n  (Finset.Icc 1 (4 ^ m)).filter (fun v => 2 ≤ block v ∧ Even (block v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A scheme assigns a natural-number stage $s(v)$ and a natural-number position $r(v)$ within that stage to each $v\\in S_m$. Positions are distinct within each stage. The concatenation orders values by increasing stage and then by increasing position.",
+      "id": "fiber-order",
+      "lean_fragment": "def KaselDisplacementTarget.lexLess (s r : ℕ → ℕ) (a b : ℕ) : Prop :=\n  s a < s b ∨ (s a = s b ∧ r a < r b)\n\n/-- A valid scheme has injective positions within each stage and forbids both AP directions. -/\ndef KaselDisplacementTarget.Valid (X : Finset ℕ) (s r : ℕ → ℕ) : Prop :=\n  (∀ a ∈ X, ∀ b ∈ X, s a = s b → r a = r b → a = b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Validity requires that no three terms in position order form a strictly increasing or strictly decreasing arithmetic progression.",
+      "id": "validity",
+      "lean_fragment": "∀ x ∈ X, ∀ y ∈ X, ∀ z ∈ X, x < y → y < z → x + z = 2 * y →\n    ¬ (lexLess s r x y ∧ lexLess s r y z) ∧ ¬ (lexLess s r z y ∧ lexLess s r y x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Normalization means $s(v)\\ge b(v)/2$ throughout $S_m$.",
+      "id": "normalization",
+      "lean_fragment": "def KaselDisplacementTarget.Normalized (X : Finset ℕ) (s : ℕ → ℕ) : Prop :=\n  ∀ v ∈ X, block v / 2 ≤ s v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D=S_A\\cap[1,16]=\\{3,4,9,10,11,12,13,14,15,16\\}$",
+      "id": "distinguished-values",
+      "lean_fragment": "def KaselDisplacementTarget.distinguished : Finset ℕ := {3, 4, 9, 10, 11, 12, 13, 14, 15, 16}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a normalized valid scheme has $\\delta(v)\\le m-2$ for every $v\\in D$",
+      "id": "attained-upper-bound",
+      "lean_fragment": "∃ s r : ℕ → ℕ, Valid (SA m) s r ∧ Normalized (SA m) s ∧\n      ∀ v ∈ distinguished, s v ≤ block v / 2 + (m - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every normalized valid scheme has $\\delta(v)\\ge m-2$ for some $v\\in D$.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "∀ s r : ℕ → ℕ, Valid (SA m) s r → Normalized (SA m) s →\n      ∃ v ∈ distinguished, block v / 2 + (m - 2) ≤ s v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc2c91cc12b337e7fb57da23fba802db4f324cc3",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact finite-horizon optimum by an attained upper bound and a matching universal lower bound. It records the whole finite scheme through stage and rank functions.",
+      "credit": "William Kasel proposes the formula in Appendix B.4 of arXiv:2609.02939v1, posted 31 August 2026. Proposition 43 gives finite computational evidence, and Theorem 44 proves the implication from divergence to non-permutability of the dyadic set.",
+      "motivation": "The ladder measures how far the ten smallest even-block values must be deferred as the finite horizon grows. Theorem 44 uses divergence of this optimum to rule out an admissible permutation of the even-block set.",
+      "statement": "For each integer $m\\ge2$, let $S_m=S_A\\cap[1,4^m]$ and $D=S_A\\cap[1,16]=\\{3,4,9,10,11,12,13,14,15,16\\}$. For a normalized valid scheme on $S_m$, put $\\delta(v)=s(v)-b(v)/2$. Let $L(m)$ be the minimum of $\\max_{v\\in D}\\delta(v)$ over all such schemes. Is $L(m)=m-2$ for every $m\\ge2$?",
+      "title": "Kasel’s displacement ladder conjecture for the Erdős–Graham dyadic set"
+    },
+    "zh": {
+      "contribution": "Lean 以可达到的上界和对所有方案成立的下界刻画精确最优值，并用阶段函数和秩函数表示有限截断上的方案。",
+      "credit": "William Kasel 于 2026 年 8 月 31 日公开的 arXiv:2609.02939v1 在附录 B.4 提出该公式。命题 43 给出有限计算证据，定理 44 证明从阶梯发散推出二进分块集合不可作合法排列。",
+      "motivation": "位移阶梯衡量有限截断增长时偶数编号块中最小的十个值必须推迟多少。Kasel 的定理 44 通过该最优值的发散推出整个偶数编号块集合不存在合法排列。",
+      "statement": "对每个整数 $m\\ge2$，令 $S_m=S_A\\cap[1,4^m]$，并令 $D=S_A\\cap[1,16]=\\{3,4,9,10,11,12,13,14,15,16\\}$。对 $S_m$ 上的归一化合法方案，令位移 $\\delta(v)=s(v)-b(v)/2$。令 $L(m)$ 为所有这类方案中 $\\max_{v\\in D}\\delta(v)$ 的最小值。是否对每个 $m\\ge2$ 都有 $L(m)=m-2$？",
+      "title": "Kasel 的位移阶梯猜想（Erdős–Graham 二进分块集合）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100519-8226-KaselDisplacementLadder",
+  "review_scope": {
+    "boundary_cases": "At m = 2 the horizon is 16 and D = S_m, making the upper cap zero. At each later horizon D remains inside S_m, and the even block indexed by 2m includes the upper endpoint 4^m.",
+    "correspondence": {
+      "conclusion": "Every allowed horizon admits a scheme whose distinguished displacements are all at most m−2, and each eligible scheme has a distinguished displacement at least m−2.",
+      "correspondence": "Ceiling logarithm recovers the dyadic block. Finite fiber orders are equivalent to injective natural ranks within each stage. Theorem 32 identifies the two forbidden position orders with (A) and (B). Subtracting the exact half-block index gives the two displacement inequalities, and the nonempty finite maximum turns the lower inequality into a witness.",
+      "definitions": "Definition 2 gives the even blocks and their first ten values. Definition 31 and Theorem 32 give the stage and fiber description. Appendix B.4 defines displacement and its normalization.",
+      "hypotheses": "The natural exponent m satisfies 2 ≤ m. The scheme is valid and normalized on S_A ∩ [1, 4^m], with the displacement objective taken on S_A ∩ [1, 16].",
+      "reviewer": "site-review-TpW24-R8cSRXnGEt18p9YFNtlQjPwfErDxr2Su4t3NM",
+      "scope": "The upper and lower assertions cover Kasel's fixed ten-value objective at every horizon containing it. Theorem 44 and the all-scale order gadget concern further statements in the same paper.",
+      "source_statement": "William Kasel, arXiv:2609.02939v1, Appendix B.4, printed page 20. The opening display defines L(m), and the final paragraph conjectures L(m) = m − 2 at horizons 4^m containing the fixed ten-value set."
+    },
+    "dependencies": "Original conjecture in Appendix B.4, page 20. Definition 2 on page 4 and Definition 31, Theorem 32 and Lemma 33 on page 16 fix the conventions. The correspondence uses finite ranking and elementary arithmetic.",
+    "domains": "Natural m with m ≥ 2 corresponds to integer m ≥ 2. All stage and rank comparisons and their constraints are restricted to the finite horizon. All normalized stage labels there are positive.",
+    "nonvacuity": "A finite admissible arrangement exists by recursively separating parity as described on page 1. Assigning it to stage m makes the scheme normalized. Its objective is a natural number and D is nonempty, so the minimum exists by well-ordering.",
+    "preparer": "site-publication-dc2c91cc12b337e7fb57da23fba802db4f324cc3",
+    "reviewer": "site-review-TpW24-R8cSRXnGEt18p9YFNtlQjPwfErDxr2Su4t3NM",
+    "source_sha256": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de",
+    "target_digest": "28678f34efd37093fda14b4539d8192e5556c65d108a6ca53b8ee12c370f3973"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Kasel"
+    ],
+    "locator": "arXiv:2609.02939v1, Appendix B.4, p. 20, opening definition of $L(m)$ and final paragraph. See Definition 2 (p. 4) for dyadic indexing and Theorem 32 (p. 16) for scheme validity.",
+    "path": "README.md",
+    "prior_credit": "William Kasel defines the displacement ladder, reports finite-scale computations in Proposition 43 and poses its exact growth as a conjecture in Appendix B.4. Theorem 44 gives the implication from divergence to non-permutability of the dyadic set. TrureTuring’s cited result proves the full finite-horizon formula.",
+    "revision": "dc2c91cc12b337e7fb57da23fba802db4f324cc3",
+    "sha256": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de"
+  },
+  "source_digest": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de",
+  "sources": {
+    "README.md": {
+      "sha256": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- For values at least two, `block v` is the index of the dyadic block containing `v`. -/\ndef KaselDisplacementTarget.block (v : ℕ) : ℕ := Nat.clog 2 v\n\nopen KaselDisplacementTarget\n\n/-- The even dyadic blocks of `S_A` up to and including the horizon `4 ^ m`. -/\ndef KaselDisplacementTarget.SA (m : ℕ) : Finset ℕ :=\n  (Finset.Icc 1 (4 ^ m)).filter (fun v => 2 ≤ block v ∧ Even (block v))\n\n/-- The concatenation orders by stage first, then by position within that stage. -/\ndef KaselDisplacementTarget.lexLess (s r : ℕ → ℕ) (a b : ℕ) : Prop :=\n  s a < s b ∨ (s a = s b ∧ r a < r b)\n\n/-- A valid scheme has injective positions within each stage and forbids both AP directions. -/\ndef KaselDisplacementTarget.Valid (X : Finset ℕ) (s r : ℕ → ℕ) : Prop :=\n  (∀ a ∈ X, ∀ b ∈ X, s a = s b → r a = r b → a = b) ∧\n  ∀ x ∈ X, ∀ y ∈ X, ∀ z ∈ X, x < y → y < z → x + z = 2 * y →\n    ¬ (lexLess s r x y ∧ lexLess s r y z) ∧ ¬ (lexLess s r z y ∧ lexLess s r y x)\n\n/-- Normalization imposes nonnegative displacement at every value in the horizon. -/\ndef KaselDisplacementTarget.Normalized (X : Finset ℕ) (s : ℕ → ℕ) : Prop :=\n  ∀ v ∈ X, block v / 2 ≤ s v\n\n/-- The ten values over which the maximum displacement is taken. -/\ndef KaselDisplacementTarget.distinguished : Finset ℕ := {3, 4, 9, 10, 11, 12, 13, 14, 15, 16}\n\n/-- Kasel's conjecture `L(m) = m - 2`, expressed by an attained upper bound and a universal lower bound. -/\ndef wishpool_target_prop : Prop := ∀ m : ℕ, 2 ≤ m →\n  (∃ s r : ℕ → ℕ, Valid (SA m) s r ∧ Normalized (SA m) s ∧\n      ∀ v ∈ distinguished, s v ≤ block v / 2 + (m - 2)) ∧\n  (∀ s r : ℕ → ℕ, Valid (SA m) s r → Normalized (SA m) s →\n      ∃ v ∈ distinguished, block v / 2 + (m - 2) ≤ s v)\n",
+    "state": "preparing",
+    "target_digest": "28678f34efd37093fda14b4539d8192e5556c65d108a6ca53b8ee12c370f3973"
+  },
+  "target_id": "proposition"
+}
