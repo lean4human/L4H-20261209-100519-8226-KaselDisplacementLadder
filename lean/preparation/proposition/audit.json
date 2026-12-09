@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 2 the horizon is 16 and contains all ten distinguished values.",
+      "clause": "horizon",
+      "conclusion": "Both inequalities for the optimum are required at each allowed exponent.",
+      "definitions": "The exponent m determines the inclusive finite horizon 4^m, with values restricted to S_A.",
+      "dependencies": "Definition 2 specifies S_A and Appendix B.4 specifies the horizon and fixed ten-value maximum.",
+      "hypotheses": "The guard 2 ≤ m is the explicit domain condition under which the fixed distinguished set is contained in the horizon.",
+      "nonvacuity": "The exponent 2 is in the domain, which also includes every larger exponent.",
+      "quantifiers": "The outer universal ranges over every integer exponent at least two.",
+      "scope_and_credit": "Kasel poses a conjecture about finite horizons in Appendix B.4, separate from the infinite two-set problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 1 is removed by the block lower bound, and 2 is in block 1. The upper endpoint 4^m is in block 2m.",
+      "clause": "dyadic-membership",
+      "conclusion": "The interval and filter together give exactly the intersection of Kasel's S_A with [1, 4^m].",
+      "definitions": "For v ≥ 2 the ceiling logarithm is the least k with v ≤ 2^k, giving the strict predecessor bound 2^(k−1) < v.",
+      "dependencies": "The dyadic convention is from Definition 2 on page 4 and uses ceiling logarithm at base 2.",
+      "hypotheses": "The interval starts at 1 and the filter requires that the block index be both even and at least 2.",
+      "nonvacuity": "The first even block contains 3 and 4, both present at every allowed horizon.",
+      "quantifiers": "Membership is tested at each value independently for every allowed horizon.",
+      "scope_and_credit": "The frozen target uses Kasel's even-block set, including the upper endpoint of each even block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton fibers meet the corresponding injectivity conditions, and omitted stages do not affect the order.",
+      "clause": "fiber-order",
+      "conclusion": "The lexicographic comparison defines the strict total order of the concatenation on the horizon.",
+      "definitions": "The stage and rank keys give a lexicographic order. Any linear order of a finite fiber has a natural-number rank representation.",
+      "dependencies": "Definition 31 and Theorem 32 on page 16 give the stage, fiber order, and concatenation conventions.",
+      "hypotheses": "Elements in the same stage can share a rank only when they coincide. Labels may repeat across stages.",
+      "nonvacuity": "A linear order on any finite fiber admits rank labels, and the rank maps may be extended arbitrarily outside the horizon.",
+      "quantifiers": "Each quantified pair of maps is used on the horizon, where injectivity is checked on every pair within a stage.",
+      "scope_and_credit": "Kasel's finite-horizon scheme has finite fibers automatically, with a free internal order at every occupied stage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triples tied in stage are compared using the ranks, including the cases where exactly two stages agree.",
+      "clause": "validity",
+      "conclusion": "The first negation excludes the increasing progression in position order. The second excludes the decreasing progression.",
+      "definitions": "For x < y < z the relation x + z = 2y identifies exactly the nonconstant three-term arithmetic progressions.",
+      "dependencies": "Theorem 32 proves that avoiding both directions in the concatenation is equivalent to conditions (A) and (B).",
+      "hypotheses": "All three elements must belong to the same horizon, and the comparison uses their positions in the full concatenation.",
+      "nonvacuity": "The horizon at m = 2 already contains the arithmetic progression 9, 10, 11 to which the condition applies.",
+      "quantifiers": "All triples of horizon values in strictly increasing value order are tested for the arithmetic progression relation.",
+      "scope_and_credit": "The condition uses Kasel's admissibility convention and covers progressions within and across dyadic blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A value at stage equal to its half-block index has displacement zero and is allowed.",
+      "clause": "normalization",
+      "conclusion": "Adding the half-block index to a displacement inequality gives the corresponding stage inequality in Lean.",
+      "definitions": "Block indices in S_A are even, so natural-number division by 2 equals the exact half-block index.",
+      "dependencies": "Appendix B.4 defines nonnegative displacement, and Lemma 33 supplies the background normalization convention.",
+      "hypotheses": "The lower bound on stage gives a nonnegative displacement at every value of the finite scheme.",
+      "nonvacuity": "On a finite horizon, placing all elements in stage m with any admissible fiber order satisfies normalization.",
+      "quantifiers": "The stage inequality is imposed for every horizon value in both branches of the target.",
+      "scope_and_credit": "Nonnegativity applies throughout Kasel's horizon, while the optimum measures only the ten distinguished values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the distinguished set is the entire horizon. It stays fixed at larger horizons.",
+      "clause": "distinguished-values",
+      "conclusion": "Taking the maximum over this finite set gives the objective in Kasel's definition of L(m).",
+      "definitions": "The ten values are exactly the even blocks (2,4] and (8,16], as enumerated in Definition 2.",
+      "dependencies": "Definition 2 and the opening definition of Appendix B.4 explicitly identify all ten values.",
+      "hypotheses": "The bound m ≥ 2 ensures 4^m ≥ 16 and hence all ten enumerated values are in the horizon.",
+      "nonvacuity": "The set contains 3 and 4, and its ten displacements always have an attained maximum.",
+      "quantifiers": "The objective uses the same finite set D for every exponent in the conjecture.",
+      "scope_and_credit": "The objective follows Kasel's fixed ten-value cap. Later blocks contribute to validity and normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the bound is zero, so the witness must place each distinguished value at its individual half-block stage.",
+      "clause": "attained-upper-bound",
+      "conclusion": "The witness puts the maximum displacement at most m−2, giving the upper inequality for L(m).",
+      "definitions": "With normalization, the inequality δ(v) ≤ m−2 is equivalent to s(v) ≤ b(v)/2 + (m−2).",
+      "dependencies": "Appendix B.4 defines a minimum of maxima. Finiteness of D and the integer objective make a witness equivalent to the upper inequality.",
+      "hypotheses": "The witness must satisfy both validity and normalization on all of S_m before the ten upper inequalities are applied.",
+      "nonvacuity": "The existential branch requires an admissible witness with the particular cap at each horizon, in addition to feasibility of the uncapped domain.",
+      "quantifiers": "For each m there must exist one pair of stage and rank maps that works for every distinguished value.",
+      "scope_and_credit": "Proposition 43 reports particular finite rungs. The conjecture in Kasel's final paragraph requires this upper bound at every m ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 normalization at 3 already supplies a witness. The same lower-bound inequality is required at every larger m.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The maximum is at least m−2 for every eligible scheme. Together with the attainable upper bound this yields equality for L(m).",
+      "definitions": "The stage lower bound at the witness is equivalent to δ(v) ≥ m−2 since normalization prevents truncation.",
+      "dependencies": "Appendix B.4 takes a finite maximum of the ten displacements and then a minimum over schemes.",
+      "hypotheses": "Validity and normalization are both hypotheses on the full finite horizon for this universal implication.",
+      "nonvacuity": "The distinguished set is nonempty, and the first branch of the target supplies an eligible scheme for each m.",
+      "quantifiers": "Every valid normalized pair of maps must have at least one distinguished witness, which may depend on the maps.",
+      "scope_and_credit": "Kasel's formula gives the exact finite-horizon optimum. Theorem 44 applies its divergence to S_A.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85edfbb736cc8e23f9610c8b5063350786d7514431fd7de8459d133e333a5281",
+  "repository": "lean4human/L4H-20261209-100519-8226-KaselDisplacementLadder",
+  "reviewer_operation": "site-review-TpW24-R8cSRXnGEt18p9YFNtlQjPwfErDxr2Su4t3NM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Lean target agree with the entirety of Kasel's Appendix B.4 conjecture. The horizon includes the ten objective values exactly for the stated integer domain m ≥ 2. On it, finite ordered fibers and normalized stage maps match the paper's schemes, and the lexicographic order excludes precisely the monotone progressions in Theorem 32. Every valid normalized scheme contributes one integer objective value. The existential bound supplies a witness of value at most m−2 and the universal bound forces every such value to be at least m−2, giving exactly the claimed minimum.",
+  "source_digest": "a0c6042e72ba20f4ba71663a66929c37a83d3739660f4293b5cc17b5540d70de",
+  "target_id": "proposition"
+}
